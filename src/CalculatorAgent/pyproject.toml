@@ -1,0 +1,19 @@
+[build-system]
+build-backend = "setuptools.build_meta"
+requires = ["setuptools >= 64", "setuptools-scm>=8"]
+
+root = "."
+
+[project]
+name = "my_nats_app"
+dynamic = ["version"]
+
+requires-python = ">=3.11,<3.14"
+description = "Custom NeMo Agent toolkit Workflow"
+classifiers = ["Programming Language :: Python"]
+
+[tool.uv.sources]
+nvidia-nat = { path = ".", editable = true }
+
+[project.entry-points.'nat.components']
+my_nats_app = "my_nats_app.register"
